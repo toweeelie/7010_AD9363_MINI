@@ -1,12 +1,12 @@
 <p><a href="https://www.opensourcesdrlab.com"><img src="images/OpenSourceSDRLab-banner.jpg" alt="OpenSourceSDRLab" width="100%"></a></p>
 
-# 7010_AD9363_MINI
+# 7010-AD9363-MINI
 
 Schematic, Vivado reference design and bare-metal test application for the **OpenSourceSDRLab 7010-AD9363-MINI**, a 35 mm × 50 mm software-defined-radio module with a Xilinx Zynq-7010 SoC and the Analog Devices AD9363 RF transceiver (70 MHz – 6 GHz).
 
 <p align="center">
-  <img src="images/7010_AD9363_MINI-main.jpg" alt="7010-AD9363-MINI" width="45%">
-  <img src="images/7010_AD9363_MINI-angle-1.jpg" alt="7010-AD9363-MINI, angled view" width="45%">
+  <img src="images/7010-AD9363-MINI-main.jpg" alt="7010-AD9363-MINI" width="45%">
+  <img src="images/7010-AD9363-MINI-angle-1.jpg" alt="7010-AD9363-MINI, angled view" width="45%">
 </p>
 
 ## Product link
@@ -49,7 +49,7 @@ Large files are attached to the [Releases](../../releases) page instead of being
 
 | File | Contents |
 |---|---|
-| `7010_AD9363_MINI_prebuilt_Vivado2021.1.zip` | Prebuilt files: bitstream, `.xsa`, FSBL, application `.elf` and the flash boot image `BOOT.bin` |
+| `7010-AD9363-MINI_prebuilt_Vivado2021.1.zip` | Prebuilt files: bitstream, `.xsa`, FSBL, application `.elf` and the flash boot image `BOOT.bin` |
 | `SHA256SUMS.txt` | SHA-256 checksums of the files above |
 
 Check a download with `shasum -a 256 -c SHA256SUMS.txt` (macOS / Linux) or `certutil -hashfile <file> SHA256` (Windows).
