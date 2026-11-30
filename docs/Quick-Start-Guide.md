@@ -1,20 +1,20 @@
 ---
-title: 7010_AD9363_MINI Quick Start Guide
-product: 7010_AD9363_MINI
-doc_id: OSSDRLAB-7010_AD9363_MINI-QSG
+title: 7010-AD9363-MINI Quick Start Guide
+product: 7010-AD9363-MINI
+doc_id: OSSDRLAB-7010-AD9363-MINI-QSG
 version: 1.0
 date: 2026-11-12
-repo: https://github.com/OpenSourceSDRLab/7010_AD9363_MINI
+repo: https://github.com/OpenSourceSDRLab/7010-AD9363-MINI
 ---
 
 <!-- ossl:header -->
 <p><a href="https://www.opensourcesdrlab.com"><img src="../images/OpenSourceSDRLab-banner.jpg" alt="OpenSourceSDRLab" width="100%"></a></p>
 
-# 7010_AD9363_MINI Quick Start Guide
+# 7010-AD9363-MINI Quick Start Guide
 
 | Product | Document | Version | Date |
 |---|---|---|---|
-| 7010_AD9363_MINI | OSSDRLAB-7010_AD9363_MINI-QSG | 1.0 | 2026-11-12 |
+| 7010-AD9363-MINI | OSSDRLAB-7010-AD9363-MINI-QSG | 1.0 | 2026-11-12 |
 <!-- /ossl:header -->
 
 ## 1. Overview
@@ -32,7 +32,7 @@ This guide shows how to run the bare-metal test application in this repository: 
 | Power supply | 5 V – 17 V, through the MX1.25 connector or the 40-pin FPC connector |
 | RF cable and attenuator | IPEX-to-SMA cables and a 20 dB (or larger) attenuator for the TX1 → RX1 loop-back |
 | PC | Windows or Linux with Vivado / Vitis 2021.1 (Lab Edition is enough for programming) and a serial terminal |
-| Prebuilt files | `7010_AD9363_MINI_prebuilt_Vivado2021.1.zip` from the [Releases](../../../releases) page |
+| Prebuilt files | `7010-AD9363-MINI_prebuilt_Vivado2021.1.zip` from the [Releases](../../../releases) page |
 | Vivado / Vitis 2021.1 | download from AMD/Xilinx: <https://www.xilinx.com/support/download.html> |
 
 ## 3. Board connectors
@@ -46,7 +46,7 @@ This guide shows how to run the bare-metal test application in this repository: 
 | Button | at power-up the Zynq boots from the Quad-SPI flash; press the button to switch to JTAG boot |
 | LEDs | power and user LEDs on the Zynq MIO pins |
 
-See `hardware/7010_AD9363_MINI_Schematic.pdf` for the full schematic.
+See `hardware/7010-AD9363-MINI_Schematic.pdf` for the full schematic.
 
 ## 4. Running the test application
 
@@ -54,7 +54,7 @@ See `hardware/7010_AD9363_MINI_Schematic.pdf` for the full schematic.
 
 ### 4.1 Prepare
 
-1. Unzip `7010_AD9363_MINI_prebuilt_Vivado2021.1.zip`. It contains `system_top.bit`, `system_top.xsa`, `fsbl.elf`, `AD936X.elf` and `BOOT.bin`.
+1. Unzip `7010-AD9363-MINI_prebuilt_Vivado2021.1.zip`. It contains `system_top.bit`, `system_top.xsa`, `fsbl.elf`, `AD936X.elf` and `BOOT.bin`.
 
 2. Connect TX1 to RX1 through the attenuator.
 
