@@ -3,6 +3,7 @@
 # FMCOMMS2/ZC702 HDL Project
 
 - VADJ with which it was tested in hardware: 2.5V
+- GP0 uses AXI Interconnect; the HP1 and HP2 DMA paths use AXI SmartConnect.
 
 ## Building the project
 

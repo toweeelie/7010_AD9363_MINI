@@ -230,12 +230,21 @@ if {$CACHE_COHERENCY} {
   ad_mem_hpc1_interconnect $sys_cpu_clk axi_ad9361_dac_dma/m_src_axi
   ad_mem_hpc1_interconnect $sys_cpu_clk axi_ad9361_dac_dma/m_sg_axi
 } else {
+  if {[info exists fmcomms2_hp_smartconnect] && $fmcomms2_hp_smartconnect} {
+    global use_smartconnect
+    set fmcomms2_saved_use_smartconnect $use_smartconnect
+    set use_smartconnect 1
+  }
   ad_mem_hp1_interconnect $sys_cpu_clk sys_ps7/S_AXI_HP1
   ad_mem_hp1_interconnect $sys_cpu_clk axi_ad9361_adc_dma/m_dest_axi
   ad_mem_hp1_interconnect $sys_cpu_clk axi_ad9361_adc_dma/m_sg_axi
   ad_mem_hp2_interconnect $sys_cpu_clk sys_ps7/S_AXI_HP2
   ad_mem_hp2_interconnect $sys_cpu_clk axi_ad9361_dac_dma/m_src_axi
   ad_mem_hp2_interconnect $sys_cpu_clk axi_ad9361_dac_dma/m_sg_axi
+  if {[info exists fmcomms2_saved_use_smartconnect]} {
+    set use_smartconnect $fmcomms2_saved_use_smartconnect
+    unset fmcomms2_saved_use_smartconnect
+  }
 }
 
 # interrupts
