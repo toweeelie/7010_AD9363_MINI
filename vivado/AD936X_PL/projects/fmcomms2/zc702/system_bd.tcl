@@ -5,6 +5,7 @@
 
 source $ad_hdl_dir/projects/common/zc702/zc702_system_bd.tcl
 set fmcomms2_hp_smartconnect 1
+set fmcomms2_dma_sg_transfer 0
 source ../common/fmcomms2_bd.tcl
 source $ad_hdl_dir/projects/scripts/adi_pd.tcl
 

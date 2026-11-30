@@ -4,6 +4,8 @@
 
 - VADJ with which it was tested in hardware: 2.5V
 - GP0 uses AXI Interconnect; the HP1 and HP2 DMA paths use AXI SmartConnect.
+- Scatter-gather support is disabled for both DMAs; software must use
+  register-programmed transfers.
 
 ## Building the project
 
