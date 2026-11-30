@@ -5,6 +5,10 @@
 
 # fmcomms2
 
+if {![info exists fmcomms2_dma_sg_transfer]} {
+  set fmcomms2_dma_sg_transfer 1
+}
+
 create_bd_port -dir I rx_clk_in_p
 create_bd_port -dir I rx_clk_in_n
 create_bd_port -dir I rx_frame_in_p
@@ -142,16 +146,20 @@ ad_ip_parameter axi_ad9361_adc_dma CONFIG.SYNC_TRANSFER_START 1
 ad_ip_parameter axi_ad9361_adc_dma CONFIG.AXI_SLICE_SRC 0
 ad_ip_parameter axi_ad9361_adc_dma CONFIG.AXI_SLICE_DEST 0
 ad_ip_parameter axi_ad9361_adc_dma CONFIG.DMA_2D_TRANSFER 0
-ad_ip_parameter axi_ad9361_adc_dma CONFIG.DMA_SG_TRANSFER 1
+ad_ip_parameter axi_ad9361_adc_dma CONFIG.DMA_SG_TRANSFER $fmcomms2_dma_sg_transfer
 ad_ip_parameter axi_ad9361_adc_dma CONFIG.DMA_DATA_WIDTH_SRC 64
-ad_ip_parameter axi_ad9361_adc_dma CONFIG.DMA_DATA_WIDTH_SG 64
+if {$fmcomms2_dma_sg_transfer} {
+  ad_ip_parameter axi_ad9361_adc_dma CONFIG.DMA_DATA_WIDTH_SG 64
+}
 ad_ip_parameter axi_ad9361_adc_dma CONFIG.CACHE_COHERENT $CACHE_COHERENCY
 
 ad_connect util_ad9361_divclk/clk_out axi_ad9361_adc_dma/fifo_wr_clk
 ad_connect util_ad9361_adc_pack/packed_fifo_wr axi_ad9361_adc_dma/fifo_wr
 ad_connect util_ad9361_adc_pack/packed_sync axi_ad9361_adc_dma/sync
 ad_connect $sys_cpu_resetn axi_ad9361_adc_dma/m_dest_axi_aresetn
-ad_connect $sys_cpu_resetn axi_ad9361_adc_dma/m_sg_axi_aresetn
+if {$fmcomms2_dma_sg_transfer} {
+  ad_connect $sys_cpu_resetn axi_ad9361_adc_dma/m_sg_axi_aresetn
+}
 
 # dac-path rfifo
 
@@ -205,16 +213,20 @@ ad_ip_parameter axi_ad9361_dac_dma CONFIG.CYCLIC 1
 ad_ip_parameter axi_ad9361_dac_dma CONFIG.AXI_SLICE_SRC 0
 ad_ip_parameter axi_ad9361_dac_dma CONFIG.AXI_SLICE_DEST 0
 ad_ip_parameter axi_ad9361_dac_dma CONFIG.DMA_2D_TRANSFER 0
-ad_ip_parameter axi_ad9361_dac_dma CONFIG.DMA_SG_TRANSFER 1
+ad_ip_parameter axi_ad9361_dac_dma CONFIG.DMA_SG_TRANSFER $fmcomms2_dma_sg_transfer
 ad_ip_parameter axi_ad9361_dac_dma CONFIG.DMA_DATA_WIDTH_DEST 64
-ad_ip_parameter axi_ad9361_dac_dma CONFIG.DMA_DATA_WIDTH_SG 64
+if {$fmcomms2_dma_sg_transfer} {
+  ad_ip_parameter axi_ad9361_dac_dma CONFIG.DMA_DATA_WIDTH_SG 64
+}
 ad_ip_parameter axi_ad9361_dac_dma CONFIG.CACHE_COHERENT $CACHE_COHERENCY
 
 ad_connect util_ad9361_divclk/clk_out axi_ad9361_dac_dma/m_axis_aclk
 ad_connect axi_ad9361_dac_dma/m_axis util_ad9361_dac_upack/s_axis
 
 ad_connect $sys_cpu_resetn axi_ad9361_dac_dma/m_src_axi_aresetn
-ad_connect $sys_cpu_resetn axi_ad9361_dac_dma/m_sg_axi_aresetn
+if {$fmcomms2_dma_sg_transfer} {
+  ad_connect $sys_cpu_resetn axi_ad9361_dac_dma/m_sg_axi_aresetn
+}
 
 # interconnects
 
@@ -225,10 +237,14 @@ ad_cpu_interconnect 0x7C420000 axi_ad9361_dac_dma
 if {$CACHE_COHERENCY} {
   ad_mem_hpc0_interconnect $sys_cpu_clk sys_ps8/S_AXI_HPC0
   ad_mem_hpc0_interconnect $sys_cpu_clk axi_ad9361_adc_dma/m_dest_axi
-  ad_mem_hpc0_interconnect $sys_cpu_clk axi_ad9361_adc_dma/m_sg_axi
+  if {$fmcomms2_dma_sg_transfer} {
+    ad_mem_hpc0_interconnect $sys_cpu_clk axi_ad9361_adc_dma/m_sg_axi
+  }
   ad_mem_hpc1_interconnect $sys_cpu_clk sys_ps8/S_AXI_HPC1
   ad_mem_hpc1_interconnect $sys_cpu_clk axi_ad9361_dac_dma/m_src_axi
-  ad_mem_hpc1_interconnect $sys_cpu_clk axi_ad9361_dac_dma/m_sg_axi
+  if {$fmcomms2_dma_sg_transfer} {
+    ad_mem_hpc1_interconnect $sys_cpu_clk axi_ad9361_dac_dma/m_sg_axi
+  }
 } else {
   if {[info exists fmcomms2_hp_smartconnect] && $fmcomms2_hp_smartconnect} {
     global use_smartconnect
@@ -237,10 +253,14 @@ if {$CACHE_COHERENCY} {
   }
   ad_mem_hp1_interconnect $sys_cpu_clk sys_ps7/S_AXI_HP1
   ad_mem_hp1_interconnect $sys_cpu_clk axi_ad9361_adc_dma/m_dest_axi
-  ad_mem_hp1_interconnect $sys_cpu_clk axi_ad9361_adc_dma/m_sg_axi
+  if {$fmcomms2_dma_sg_transfer} {
+    ad_mem_hp1_interconnect $sys_cpu_clk axi_ad9361_adc_dma/m_sg_axi
+  }
   ad_mem_hp2_interconnect $sys_cpu_clk sys_ps7/S_AXI_HP2
   ad_mem_hp2_interconnect $sys_cpu_clk axi_ad9361_dac_dma/m_src_axi
-  ad_mem_hp2_interconnect $sys_cpu_clk axi_ad9361_dac_dma/m_sg_axi
+  if {$fmcomms2_dma_sg_transfer} {
+    ad_mem_hp2_interconnect $sys_cpu_clk axi_ad9361_dac_dma/m_sg_axi
+  }
   if {[info exists fmcomms2_saved_use_smartconnect]} {
     set use_smartconnect $fmcomms2_saved_use_smartconnect
     unset fmcomms2_saved_use_smartconnect
